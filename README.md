@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 📈 Longest Increasing Trend in Sales
 
 **DSA-II Case Study | Python | Algorithm Design and Performance Analysis**
@@ -272,3 +273,6 @@ ITM Skills University
 <p align="center">
   <strong>Developed as part of the DSA-II academic case study.</strong>
 </p>
+=======
+
+>>>>>>> 3aa76e927416ebba791080e21b18efd547311f87
