@@ -1,8 +1,8 @@
 # 📈 Longest Increasing Trend in Sales
 
-**DSA-II Case Study | Python | Algorithm Design and Performance Analysis**
+**DSA-II Case Study No. 43 | Python | Dynamic Programming & Binary Search**
 
-A Python implementation of the **Longest Increasing Subsequence (LIS)** problem using two approaches: Dynamic Programming and Tails Array with Binary Search. The project includes subsequence reconstruction, correctness testing, execution-time benchmarking, and a performance graph.
+A Python implementation of the **Longest Increasing Subsequence (LIS)** problem using two approaches: Dynamic Programming and Tails Array with Binary Search. The project includes subsequence reconstruction, correctness testing, execution-time benchmarking, and performance analysis.
 
 ---
 
@@ -10,11 +10,13 @@ A Python implementation of the **Longest Increasing Subsequence (LIS)** problem 
 
 The **Longest Increasing Trend in Sales** case study is based on the Longest Increasing Subsequence (LIS) problem.
 
-Given a sequence of sales values, the objective is to find the longest subsequence that is strictly increasing while preserving the original relative order of its elements. The selected elements do not need to be consecutive.
+Given a sequence of daily sales figures, the objective is to find the longest subsequence that is strictly increasing while preserving the original relative order of its elements. The selected elements do not need to be consecutive.
 
-This project implements two algorithms, verifies their results using test cases, and compares their performance on identical input data.
+The project implements two algorithms, validates their correctness using test cases, and compares their execution performance on identical input data.
 
 ## 🎯 Problem Statement
+
+An analyst wants to find the longest strictly increasing subsequence of daily sales figures, not necessarily consecutive days.
 
 Given an array of sales values, find:
 
@@ -36,26 +38,25 @@ Length of LIS: 4
 Longest Increasing Subsequence: [10, 20, 30, 40]
 ```
 
-The subsequence `[10, 20, 30, 40]` is strictly increasing, preserves the original order, and contains four elements.
+The selected values are strictly increasing and preserve their original order.
 
 ## 🎯 Objectives
 
 - Understand the Longest Increasing Subsequence problem.
-- Implement the Dynamic Programming approach.
-- Implement the Tails Array with Binary Search approach.
+- Implement Dynamic Programming and Binary Search approaches.
 - Reconstruct one valid longest increasing subsequence.
-- Validate both algorithms using normal and edge-case inputs.
-- Measure and compare their execution times.
+- Validate both algorithms using boundary and edge-case inputs.
+- Compare execution times through benchmarking.
 - Analyse time and auxiliary space complexity.
-- Present the benchmark comparison using a graph and CSV file.
+- Evaluate algorithm performance using graphs and measured results.
 
 ## ⚙️ Algorithms Implemented
 
 ### 1. Basic Dynamic Programming — O(n²)
 
-The Dynamic Programming approach calculates the length of the longest increasing subsequence ending at each index. For each element, it checks the preceding elements and updates the best length when a smaller value can extend the subsequence.
+The Dynamic Programming approach calculates the length of the longest increasing subsequence ending at each index. It checks previous elements and extends the best subsequence whenever a smaller value is found.
 
-The implementation also stores parent indices to reconstruct one valid subsequence.
+A parent array stores predecessor indices to reconstruct one valid subsequence.
 
 | Complexity | Value |
 |---|---:|
@@ -64,9 +65,9 @@ The implementation also stores parent indices to reconstruct one valid subsequen
 
 ### 2. Tails Array with Binary Search — O(n log n)
 
-This approach maintains a `tails` array. Each position represents the smallest possible ending value for an increasing subsequence of a particular length.
+This approach maintains a `tails` array, where each position stores the smallest possible ending value for an increasing subsequence of a particular length.
 
-The Python `bisect_left` function finds the position where the current value should be inserted or replaced. This ensures that equal values are not counted as an increase. Parent indices are also maintained to reconstruct one valid longest increasing subsequence.
+Python's `bisect_left` function identifies the position where the current value should be inserted or replaced. The `tails_index` and `parent` arrays support reconstruction of an actual LIS.
 
 | Complexity | Value |
 |---|---:|
@@ -76,33 +77,44 @@ The Python `bisect_left` function finds the position where the current value sho
 ## 📂 Project Structure
 
 ```text
-DSA-2-CASE-STUDY/
+longest-increasing-trend-in-sales/
 │
-└── Longest-Increasing-Trend-in-Sales/
-    │
-    ├── README.md
-    ├── requirements.txt
-    ├── main.py
-    ├── test_cases.py
-    ├── benchmark.py
-    │
-    └── results/
-        ├── benchmark_results.csv
-        └── performance_graph.png
+├── README.md
+├── requirements.txt
+├── main.py
+├── test_cases.py
+├── benchmark.py
+│
+├── docs/
+│   ├── Algorithm_Design_Document_Final.pdf
+│   ├── Benchmark_Analysis_Package.pdf
+│   ├── Final_Analytical_Report.pdf
+│   └── LIS_Sales_Trend_Presentation.pdf
+│
+├── screenshots/
+│   ├── Main_Program_Output.png
+│   ├── Test_Cases_Output.png
+│   └── Benchmark_Execution_Output.png
+│
+└── results/
+    ├── benchmark_results.csv
+    ├── performance_graph.png
+    └── performance_graph_logarithmic.png
 ```
 
-### File Descriptions
+**File Descriptions**
 
 | File / Folder | Description |
 |---|---|
-| `README.md` | Project overview, methodology, results, and instructions. |
-| `requirements.txt` | Lists the external Python dependency. |
-| `main.py` | Implements both LIS algorithms, input validation, and subsequence validation. |
+| `main.py` | Implements both algorithms, reconstruction, and validation helpers. |
 | `test_cases.py` | Runs 12 test cases against both algorithms. |
-| `benchmark.py` | Measures execution times and generates the CSV file and graph. |
-| `results/` | Stores generated benchmark outputs. |
-| `benchmark_results.csv` | Contains the measured benchmark results. |
-| `performance_graph.png` | Visual comparison of the algorithms' execution times. |
+| `benchmark.py` | Measures execution times and generates benchmark outputs. |
+| `requirements.txt` | Lists the external Python dependency. |
+| `docs/` | Contains the final project documents and presentation. |
+| `screenshots/` | Stores terminal execution screenshots. |
+| `results/` | Stores automatically generated benchmark outputs. |
+
+**Note:** The `results/` folder and its three output files are generated automatically when `benchmark.py` is executed. The `docs/` and `screenshots/` folders contain manually maintained project deliverables.
 
 ## 💻 Technologies Used
 
@@ -110,38 +122,33 @@ DSA-2-CASE-STUDY/
 |---|---|
 | Python 3 | Implementation language. |
 | Visual Studio Code | Development environment. |
-| `bisect` | Binary Search support through `bisect_left`. |
+| `bisect` | Binary Search using `bisect_left`. |
 | Matplotlib | Performance graph generation. |
-| CSV | Storage of benchmark measurements. |
+| CSV | Benchmark data storage. |
 
-The Python modules `bisect`, `csv`, `os`, `random`, and `time` are part of the Python standard library.
+The modules `bisect`, `csv`, `os`, `random`, and `time` are part of Python's standard library.
 
 ## 🚀 Installation and Setup
 
 ### Prerequisites
 
 - Python 3.x
-- Visual Studio Code (or another Python development environment)
+- Visual Studio Code or another Python development environment.
 
-### 1. Get the Project
-
-Clone the GitHub repository:
+### 1. Clone the Repository
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/sanikakangane/longest-increasing-trend-in-sales.git
+cd longest-increasing-trend-in-sales
 ```
 
-Open the cloned `Longest-Increasing-Trend-in-Sales` folder in Visual Studio Code.
-
-### 2. Install the Dependency
-
-Run this command from the project root, where `requirements.txt` is located:
+### 2. Install Dependencies
 
 ```bash
 python3 -m pip install -r requirements.txt
 ```
 
-The `requirements.txt` file should contain:
+The `requirements.txt` file contains:
 
 ```text
 matplotlib
@@ -149,7 +156,7 @@ matplotlib
 
 ## ▶️ Execution
 
-Run each command from the `Longest-Increasing-Trend-in-Sales` project root.
+Run all commands from the project root.
 
 ### Run the Main Program
 
@@ -157,7 +164,7 @@ Run each command from the `Longest-Increasing-Trend-in-Sales` project root.
 python3 main.py
 ```
 
-Runs both LIS algorithms on the example input and displays their lengths, reconstructed subsequences, and validation results.
+Executes both algorithms and displays their LIS lengths, reconstructed subsequences, and validation results.
 
 ### Run the Test Cases
 
@@ -165,7 +172,7 @@ Runs both LIS algorithms on the example input and displays their lengths, recons
 python3 test_cases.py
 ```
 
-Runs all 12 test cases against both algorithms and reports whether each result passes validation.
+Executes all 12 test cases and displays their PASS or FAIL status.
 
 ### Run the Benchmark
 
@@ -173,96 +180,123 @@ Runs all 12 test cases against both algorithms and reports whether each result p
 python3 benchmark.py
 ```
 
-Runs both algorithms on the same generated input for each input size, measures their average execution times, and saves the benchmark CSV and graph in the `results/` folder.
+Runs both algorithms on identical generated inputs, measures their average execution times, and automatically creates the following files inside `results/`:
+
+- `benchmark_results.csv`
+- `performance_graph.png`
+- `performance_graph_logarithmic.png`
+
+Running the benchmark again overwrites the previously generated results.
 
 ## 🧪 Testing and Validation
 
-The test suite contains **12 test cases** covering the following inputs and patterns:
+The project contains **12 test cases** covering the following scenarios:
 
-| Test Scenario | Example / Description |
+| Test Scenario | Description |
 |---|---|
 | Empty list | No input elements. |
-| Single element | A sequence containing one value. |
-| Already sorted | Values are strictly increasing. |
-| Reverse sorted | Values are strictly decreasing. |
-| All duplicates | Every value is the same. |
-| Duplicate-heavy input | Several repeated values. |
-| Negative values | A sequence containing negative numbers. |
-| Mixed negative and positive values | Both negative and positive numbers. |
-| Classic LIS example | A standard mixed sequence. |
-| Two elements increasing | Two values in increasing order. |
-| Two elements decreasing | Two values in decreasing order. |
+| Single element | One-element sequence. |
+| Already sorted | Strictly increasing values. |
+| Reverse sorted | Strictly decreasing values. |
+| All duplicates | All values are identical. |
+| Duplicate-heavy | Multiple repeated values. |
+| Negative values | Sequence containing negative numbers. |
+| Mixed signs | Negative and positive values. |
+| Classic LIS example | Standard LIS problem example. |
+| Two elements increasing | Two increasing values. |
+| Two elements decreasing | Two decreasing values. |
 | Zig-zag sales | Alternating increases and decreases. |
 
-Each algorithm is checked for the expected LIS length, the reconstructed subsequence's length, and whether the returned sequence is strictly increasing and appears in the original input in the correct order.
+Each algorithm is checked for:
 
-**Recorded test run: 12 of 12 tests passed.**
+- Correct expected LIS length.
+- Correct reconstructed subsequence length.
+- Strictly increasing order.
+- Preservation of original input order.
+
+**Recorded test run: 12 out of 12 test cases passed.**
+
+**Testing limitation:** The automated test suite contains valid numeric inputs only. Invalid-input behaviour is not included in these 12 tests.
+
+### Execution Screenshots
+
+- [Main Program Output](screenshots/Main_Program_Output.png)
+- [Test Cases Output](screenshots/Test_Cases_Output.png)
+- [Benchmark Execution Output](screenshots/Benchmark_Execution_Output.png)
 
 ## 📊 Performance Analysis
 
-The benchmark compares both algorithms using the same randomly generated input for each input size. The benchmark code uses a fixed random seed for repeatable input data and runs each algorithm three times per size, reporting the average execution time.
+The benchmark compares both algorithms using the same randomly generated input for each input size.
 
-### Recorded Benchmark Results
+**Benchmark methodology:**
+- Input sizes: 100, 500, 1,000, 2,000, 3,000 and 5,000.
+- Random seed: 42.
+- Repetitions: 3 per algorithm and input size.
+- Measurement: Average execution time using `time.perf_counter()`.
 
-The following values are taken from the project's `results/benchmark_results.csv` file.
+### Latest Recorded Benchmark
 
-| Input Size (n) | Dynamic Programming (ms) | Tails + Binary Search (ms) | Speedup | LIS Lengths Equal? |
-|---:|---:|---:|---:|:---:|
-| 100 | 0.168 | 0.016 | 10.5× | Yes |
-| 500 | 4.585 | 0.084 | 54.6× | Yes |
-| 1,000 | 19.790 | 0.182 | 108.5× | Yes |
-| 2,000 | 83.533 | 0.359 | 232.7× | Yes |
-| 3,000 | 217.723 | 0.610 | 357.2× | Yes |
-| 5,000 | 494.943 | 0.863 | 573.5× | Yes |
+| Metric | Dynamic Programming | Tails + Binary Search |
+|---|---:|---:|
+| Execution time at n = 5,000 | 520.405 ms | 0.766 ms |
+| Time complexity | `O(n²)` | `O(n log n)` |
+| Auxiliary space | `O(n)` | `O(n)` |
 
-**Observation:** In this recorded benchmark, the Tails Array with Binary Search approach was approximately **573.5× faster** than Basic Dynamic Programming for an input size of 5,000. Both algorithms returned the same LIS length for every benchmark input.
+The measured speedup at this input size is **679.2×**.
 
-### Performance Graph
+### Performance Graphs
 
-The graph below is generated by `benchmark.py` from the measured execution times.
+**Linear Scale**
 
-![LIS Performance Comparison](results/performance_graph.png)
+![Linear Performance Graph](results/performance_graph.png)
+
+**Logarithmic Scale**
+
+![Logarithmic Performance Graph](results/performance_graph_logarithmic.png)
 
 ### Benchmark Data
 
-[View the complete benchmark results (CSV)](results/benchmark_results.csv)
+[View Complete Benchmark Results (CSV)](results/benchmark_results.csv)
 
-**Note:** Execution times are measurements from one recorded run and may vary depending on the computer, Python environment, and system load. The theoretical time complexities remain `O(n²)` for Dynamic Programming and `O(n log n)` for Tails Array with Binary Search.
+**Note:** Execution times may vary depending on hardware, Python environment, and system load. The theoretical time complexities remain unchanged.
 
 ## ✅ Results and Observations
 
-- Both algorithms successfully calculate the LIS length and reconstruct a valid subsequence for the tested inputs.
-- All 12 test cases passed in the recorded test run.
-- Both algorithms returned equal LIS lengths for all six benchmark input sizes.
-- The measured performance difference increased as the input size grew.
-- The benchmark results illustrate the practical advantage of the `O(n log n)` approach for larger inputs.
+- Both algorithms correctly calculate the LIS length and reconstruct a valid subsequence for the tested inputs.
+- All 12 automated test cases passed.
+- Both algorithms produced matching LIS lengths across the benchmark inputs.
+- The performance difference becomes more significant as input size increases.
+- Tails Array with Binary Search is more suitable for larger sequences because of its `O(n log n)` time complexity.
 
 ## 📝 Conclusion
 
 This case study implements and compares two solutions to the Longest Increasing Subsequence problem.
 
-The Basic Dynamic Programming approach provides a direct solution with `O(n²)` time complexity. The Tails Array with Binary Search approach reduces the time complexity to `O(n log n)` while maintaining `O(n)` auxiliary space.
+The Basic Dynamic Programming approach provides a straightforward solution with `O(n²)` time complexity, while the Tails Array with Binary Search approach improves performance to `O(n log n)`.
 
-The test cases validate the correctness of both implementations, while the benchmark and performance graph demonstrate the difference in execution time as the input size increases. The project highlights the importance of selecting an appropriate algorithm based on its time and space complexity.
+Both algorithms use `O(n)` auxiliary space and reconstruct one valid increasing subsequence.
+
+The testing and benchmarking results demonstrate the practical advantage of the optimized Binary Search approach for larger inputs, while Dynamic Programming remains a useful baseline for understanding and verifying the problem.
 
 ## 📚 References
 
 1. [Python Official Documentation](https://docs.python.org/3/)
 2. [Python `bisect` Module](https://docs.python.org/3/library/bisect.html)
 3. [Matplotlib Documentation](https://matplotlib.org/stable/)
-4. Data Structures and Algorithms — Longest Increasing Subsequence.
+4. ITM Skills University – DSA-II Case Study No. 43.
 
 ---
 
 ## 👩‍💻 Developer
 
-**Sanika Kangane**  
-B.Tech — Computer Science and Engineering, Second Year  
+**Sanika Kangane**
+
+B.Tech – Computer Science and Engineering  
 ITM Skills University
 
 | Detail | Information |
 |---|---|
-| Subject | Data Structures and Algorithms — II |
+| Subject | Data Structures and Algorithms – II |
 | Case Study | Longest Increasing Trend in Sales |
 | Programming Language | Python |
 | Development Environment | Visual Studio Code |
